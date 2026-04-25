@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HK AI — Campaign Brief 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f2eb;
+    --cream: #ede8dc;
+    --green: #1a7a4a;
+    --green-light: #2db870;
+    --green-faint: #0d3d24;
+    --amber: #e8a020;
+    --red: #c0392b;
+    --border: rgba(245,242,235,0.12);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.4;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 48px;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(circle, rgba(26,122,74,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero-label::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--green-light);
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(52px, 9vw, 120px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    margin-bottom: 40px;
+    max-width: 900px;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--green-light);
+  }
+
+  .hero-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: rgba(245,242,235,0.5);
+    max-width: 480px;
+    line-height: 1.8;
+  }
+
+  .hero-meta {
+    position: absolute;
+    bottom: 48px;
+    right: 48px;
+    text-align: right;
+    font-size: 11px;
+    color: rgba(245,242,235,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 80px 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .section-num {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.25);
+    margin-bottom: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .section-num::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 200px;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 48px;
+    letter-spacing: -0.02em;
+  }
+
+  h2 span {
+    color: var(--green-light);
+  }
+
+  h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+
+  /* INSIGHT BOX */
+  .insight {
+    background: var(--green-faint);
+    border: 1px solid rgba(45,184,112,0.2);
+    border-left: 3px solid var(--green-light);
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    border-radius: 2px;
+  }
+
+  .insight-label {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 12px;
+  }
+
+  .insight p {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--white);
+  }
+
+  /* GRID */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-bottom: 48px;
+  }
+
+  .card {
+    background: rgba(245,242,235,0.03);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: background 0.3s;
+  }
+
+  .card:hover {
+    background: rgba(245,242,235,0.06);
+  }
+
+  .card-tag {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 16px;
+  }
+
+  .card p {
+    font-size: 13px;
+    color: rgba(245,242,235,0.65);
+    line-height: 1.8;
+  }
+
+  /* PHASE BLOCKS */
+  .phase {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .phase:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .phase-num {
+    font-family: 'Fraunces', serif;
+    font-size: 64px;
+    font-weight: 700;
+    color: rgba(245,242,235,0.06);
+    line-height: 1;
+    padding-top: 4px;
+  }
+
+  .phase-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .phase-subtitle {
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 20px;
+  }
+
+  .phase p {
+    font-size: 13px;
+    color: rgba(245,242,235,0.6);
+    line-height: 1.8;
+    margin-bottom: 20px;
+  }
+
+  /* CONTENT PILLARS */
+  .pillar {
+    border: 1px solid var(--border);
+    padding: 32px;
+    margin-bottom: 2px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 24px;
+    align-items: start;
+    transition: border-color 0.3s;
+  }
+
+  .pillar:hover {
+    border-color: rgba(45,184,112,0.3);
+  }
+
+  .pillar-icon {
+    font-size: 28px;
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  .pillar-channel {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.3);
+    margin-top: 8px;
+  }
+
+  .pillar p {
+    font-size: 13px;
+    color: rgba(245,242,235,0.6);
+    line-height: 1.8;
+    margin-top: 8px;
+  }
+
+  .pillar-freq {
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    margin-top: 4px;
+  }
+
+  /* SAMPLE COPY */
+  .copy-block {
+    background: rgba(245,242,235,0.03);
+    border: 1px solid var(--border);
+    border-top: 2px solid var(--green-light);
+    padding: 32px;
+    margin-bottom: 2px;
+  }
+
+  .copy-platform {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .copy-platform::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .copy-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: var(--white);
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+
+  .copy-note {
+    font-size: 11px;
+    color: rgba(245,242,235,0.3);
+    font-style: italic;
+  }
+
+  /* KPI TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+
+  th {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(245,242,235,0.4);
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 18px 20px;
+    border-bottom: 1px solid rgba(245,242,235,0.05);
+    color: rgba(245,242,235,0.75);
+    vertical-align: top;
+  }
+
+  tr:hover td {
+    background: rgba(245,242,235,0.02);
+  }
+
+  td:first-child {
+    color: var(--white);
+    font-family: 'Syne', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+  }
+
+  .target {
+    color: var(--green-light);
+    font-weight: 400;
+  }
+
+  /* IDENTITY BLOCK */
+  .identity-statement {
+    padding: 64px 48px;
+    background: var(--green-faint);
+    border: 1px solid rgba(45,184,112,0.15);
+    margin: 0 -48px;
+    text-align: center;
+  }
+
+  .identity-statement h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700;
+    font-style: italic;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.15;
+  }
+
+  .identity-statement p {
+    font-size: 14px;
+    color: rgba(245,242,235,0.5);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* TAG LIST */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 6px 14px;
+    border: 1px solid var(--border);
+    color: rgba(245,242,235,0.5);
+    text-transform: uppercase;
+  }
+
+  .tag.green {
+    border-color: rgba(45,184,112,0.4);
+    color: var(--green-light);
+    background: rgba(45,184,112,0.05);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    color: rgba(245,242,235,0.2);
+    letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero > * {
+    animation: fadeUp 0.8s ease forwards;
+    opacity: 0;
+  }
+
+  .hero > *:nth-child(1) { animation-delay: 0.1s; }
+  .hero > *:nth-child(2) { animation-delay: 0.25s; }
+  .hero > *:nth-child(3) { animation-delay: 0.4s; }
+
+  /* ACCENT LINE */
+  .accent-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+    font-size: 12px;
+    color: rgba(245,242,235,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  .accent-line::before, .accent-line::after {
+    content: '';
+    height: 1px;
+    background: var(--border);
+    flex: 1;
+  }
+
+  /* CALLOUT */
+  .callout {
+    background: rgba(232,160,32,0.07);
+    border: 1px solid rgba(232,160,32,0.2);
+    border-left: 3px solid var(--amber);
+    padding: 20px 24px;
+    margin: 24px 0;
+    font-size: 13px;
+    color: rgba(245,242,235,0.75);
+    line-height: 1.7;
+  }
+
+  .callout strong {
+    color: var(--amber);
+    font-family: 'Syne', sans-serif;
+  }
+
+  @media (max-width: 768px) {
+    .hero, section { padding: 48px 24px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .phase { grid-template-columns: 1fr; }
+    .phase-num { font-size: 40px; }
+    .pillar { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+    .identity-statement { margin: 0 -24px; padding: 48px 24px; }
+    .hero-meta { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">HK AI — Campaign Brief 2026</div>
+  <h1>This Is Not<br>A Learning App.<br>This Is Where<br><em>Ambitious Africans Go.</em></h1>
+  <p class="hero-sub">A full-stack marketing campaign to take HK AI from a product to a movement — for every ambitious young African who is done being behind. Students. Skill learners. Career builders. All of them.</p>
+  <div class="hero-meta">
+    CONFIDENTIAL<br>
+    APRIL 2026<br>
+    HKAI.SITE
+  </div>
+</div>
+
+<!-- SECTION 01: THE INSIGHT -->
+<section>
+  <div class="section-num">01 — The Core Insight</div>
+  <h2>We are not selling<br>a learning platform.<br><span>We are selling who<br>you become.</span></h2>
+
+  <div class="insight">
+    <div class="insight-label">The Shift That Changes Everything</div>
+    <p>"I use HK AI because I am ambitious. Because I want to be in the top 1%. Because I am not the kind of person who sits and watches others get ahead."</p>
+  </div>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 24px;">
+    This is the sentence the campaign must make every user feel. And notice — it says nothing about school. Nothing about exams. Nothing about a course. Because HK AI is not a school tool. It is an ambition tool. School is just one context where ambition shows up.
+  </p>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 32px;">
+    Our tribe is not "students." Our tribe is <strong style="color: var(--white);">ambitious young Africans who are done being behind</strong> — whether that is in a classroom, in a digital skill, in a career, in a business, or in their own head. The 200-level student cramming for exams. The 24-year-old trying to learn UI/UX from scratch. The fresh graduate preparing for remote job interviews. The Aba trader who wants to understand digital marketing. The content creator who wants to learn video editing properly. They are all the same person with the same hunger. HK AI is built for all of them.
+  </p>
+
+  <div class="insight">
+    <div class="insight-label">Why Wider is Stronger</div>
+    <p>When you sell to "students" you compete with other edtech tools. When you sell to "ambitious young Africans who want the top 1%" you compete with mediocrity itself. And everybody has an enemy in mediocrity. That is a much bigger market and a much more powerful position.</p>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-tag">❌ Old Positioning — Kill This</div>
+      <h3>"AI-powered learning platform for African students"</h3>
+      <p>This puts HK AI in a box. It locks us out of the skill learner, the career builder, the self-taught hustler. It makes us sound like a school app. We are not a school app. Delete this framing everywhere it appears.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">✅ New Positioning — Own This</div>
+      <h3>"The place where ambitious young Africans go to become the top 1%"</h3>
+      <p>This works for the student AND the self-taught developer AND the digital marketer AND the entrepreneur. The tribe is ambition. The product is HK AI. The destination is the top 1% of whatever they are building toward.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>The Rule for Every Team Member:</strong> Before you post anything, write anything, or say anything on behalf of HK AI — ask yourself: does this make our user feel ambitious and serious? Or does it make us sound like a school app? If it sounds like a school app, rewrite it. If it could apply to any student anywhere, make it more specific to the hunger, not the classroom.
+  </div>
+</section>
+
+<!-- SECTION 02: CAMPAIGN NAME -->
+<section>
+  <div class="section-num">02 — Campaign Identity</div>
+  <h2>Campaign Name:<br><span>THE SERIOUS ONES</span></h2>
+
+  <div class="insight">
+    <div class="insight-label">Campaign Tagline</div>
+    <p>"HK AI. For the ones who mean it."</p>
+  </div>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 24px;">
+    "The Serious Ones" is not about elitism. It is about aspiration. Every student in Ebonyi, Enugu, Aba, Kano privately believes they are going somewhere — that they are not like the others who are content to just pass. This campaign finds that student, looks them in the eye, and says: we built this for you.
+  </p>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 40px;">
+    When someone sees a fellow student using HK AI, the thought in their head should not be "oh that's an app." It should be "oh. That one is serious." That social signal is worth more than any advertisement we can run. It is free. It compounds. And it is what makes a brand outlast its budget.
+  </p>
+
+  <div class="identity-statement">
+    <h2>"I don't use HK AI to study.<br>I use HK AI because I<br>am going to the top 1%."</h2>
+    <p>This is the feeling the campaign sells. Every piece of content, every post, every activation must lead back to this sentence in the user's mind.</p>
+  </div>
+
+  <div style="margin-top: 48px;">
+    <h3 style="margin-bottom: 8px; font-family: 'Syne', sans-serif;">What "Ambitious" Looks Like Visually</h3>
+    <p style="color: rgba(245,242,235,0.5); font-size: 13px; margin-bottom: 16px;">The visuals must match the identity. Ambition in Abakaliki does not look like ambition in Silicon Valley. We show the real version.</p>
+    <div class="tag-list">
+      <span class="tag green">Real students, real faces</span>
+      <span class="tag green">No stock photos ever</span>
+      <span class="tag green">Night study sessions</span>
+      <span class="tag green">Generator light aesthetic</span>
+      <span class="tag green">Phone screen glow in dark rooms</span>
+      <span class="tag green">Determination, not comfort</span>
+      <span class="tag">No suits</span>
+      <span class="tag">No corporate offices</span>
+      <span class="tag">No Silicon Valley energy</span>
+      <span class="tag">No fake smiles</span>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 03: THREE AUDIENCES -->
+<section>
+  <div class="section-num">03 — Audience Strategy</div>
+  <h2>One tribe.<br><span>Many faces.</span><br>Different doors.</h2>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 40px;">
+    The tribe is ambitious young Africans. But that tribe shows up in different rooms. The campaign speaks to all of them through the same identity — but finds each one where they actually are.
+  </p>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-tag">Audience A — The Student</div>
+      <h3>SS3 to Final Year</h3>
+      <p>Anxious about exams, CGPA, and what comes after. Watching mates who seem to have it figured out. Wants to feel like they are ahead, not catching up. On TikTok, Instagram, and WhatsApp at midnight.</p>
+      <div class="tag-list" style="margin-top: 16px;">
+        <span class="tag green">TikTok</span>
+        <span class="tag green">Instagram</span>
+        <span class="tag green">WhatsApp</span>
+      </div>
+      <p style="margin-top: 16px;"><strong style="color: var(--white);">Message:</strong> "You already know you're serious. HK AI is just the proof."</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Audience B — The Skill Builder</div>
+      <h3>The Self-Taught Hustler</h3>
+      <p>Learning UI/UX, digital marketing, video editing, coding — from YouTube and free courses. Smart but scattered. Needs structure and speed. Watches their friends land remote jobs and wonders what gap they are missing.</p>
+      <div class="tag-list" style="margin-top: 16px;">
+        <span class="tag green">TikTok</span>
+        <span class="tag green">Instagram</span>
+        <span class="tag green">Twitter/X</span>
+      </div>
+      <p style="margin-top: 16px;"><strong style="color: var(--white);">Message:</strong> "Stop learning slowly. The top 1% don't have more time than you. They have better tools."</p>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-tag">Audience C — The Career Builder</div>
+      <h3>Fresh Graduate / Job Seeker</h3>
+      <p>Degree in hand, market reality hitting hard. Needs to upskill fast. Preparing for interviews, building portfolios, figuring out what employers actually want. LinkedIn active. Hungry for anything that gives an edge.</p>
+      <div class="tag-list" style="margin-top: 16px;">
+        <span class="tag green">LinkedIn</span>
+        <span class="tag green">Twitter/X</span>
+        <span class="tag green">WhatsApp</span>
+      </div>
+      <p style="margin-top: 16px;"><strong style="color: var(--white);">Message:</strong> "The job market doesn't reward effort. It rewards readiness. HK AI gets you ready."</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Audience D — Schools & Partners</div>
+      <h3>The Decision Maker</h3>
+      <p>Principals, HODs, training center owners, edtech officers. Want to be seen as progressive. Want results they can show parents and boards. Read LinkedIn and respond to data and social proof.</p>
+      <div class="tag-list" style="margin-top: 16px;">
+        <span class="tag green">LinkedIn</span>
+        <span class="tag green">Direct Outreach</span>
+      </div>
+      <p style="margin-top: 16px;"><strong style="color: var(--white);">Message:</strong> "Your students are already using AI. The question is whether it's yours or someone else's."</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 04: PHASES -->
+<section>
+  <div class="section-num">04 — Campaign Phases</div>
+  <h2>Three phases.<br><span>One direction.</span></h2>
+
+  <div class="phase">
+    <div class="phase-num">01</div>
+    <div>
+      <div class="phase-subtitle">Phase 1 — Ignition</div>
+      <div class="phase-title">Make Noise. Claim the Identity.</div>
+      <p>This is the declaration phase. HK AI shows up everywhere and says one thing loudly: this is the place where ambitious young Africans come to become the top 1%. No product features. No pricing. Just identity. The goal is to make people feel like they are missing something real if they are not on HK AI.</p>
+      <p><strong style="color: var(--white);">Key move:</strong> Launch "The Serious Ones" content series. Short-form videos featuring real students from EBSU and neighbouring schools talking about their ambition and where they are going — not about AI, not about features — just about who they want to become. HK AI is mentioned at the end. Subtly. Like a logo on a jersey. The student is the story. HK AI is just what they use.</p>
+      <p><strong style="color: var(--white);">School play:</strong> Cold outreach begins to 10 target schools in Ebonyi and Enugu. The message is not "buy our platform." It is "your students are already asking for this. The ambitious ones are finding it on their own. We want to make it official."</p>
+      <div class="tag-list">
+        <span class="tag green">TikTok series launch</span>
+        <span class="tag green">Instagram reels</span>
+        <span class="tag green">WhatsApp broadcast blast</span>
+        <span class="tag green">10 school outreach contacts</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">02</div>
+    <div>
+      <div class="phase-subtitle">Phase 2 — Activation</div>
+      <div class="phase-title">Get Them Inside. Make Them Stay.</div>
+      <p>This is the conversion phase. The audience knows HK AI exists and they know what kind of person uses it. Now we give them a moment to step into that identity publicly. This is where the product must perform — because the worst thing is to sell an identity and then deliver a broken experience.</p>
+      <p><strong style="color: var(--white);">Key move:</strong> "HK AI Student Challenge" — weekly academic challenge on WhatsApp and Instagram. Students use HK AI to answer a past question, screenshot the result, post or send it in. Best answer gets featured and wins visibility. This drives signups and user-generated content at the same time. The students become the campaign. This is the Milo sports tournament play — get them participating, not just watching.</p>
+      <p><strong style="color: var(--white);">School play:</strong> Free pilot offer to 3 partner schools. No pitch decks. No long meetings. Just results. Give them two weeks of free access, then show them the data. Let the numbers do the next sales conversation.</p>
+      <div class="tag-list">
+        <span class="tag green">Campus ambassador activation</span>
+        <span class="tag green">Weekly student challenge</span>
+        <span class="tag green">School pilot program</span>
+        <span class="tag green">Referral mechanic launch</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-num">03</div>
+    <div>
+      <div class="phase-subtitle">Phase 3 — Consolidation</div>
+      <div class="phase-title">Lock In. Build the Moat.</div>
+      <p>This is the reputation phase. By now HK AI has users, stories, and school relationships. This phase is about making the brand feel permanent — like Indomie. You do not debate whether Indomie is real. It is simply there. HK AI should feel that settled. Not a trend. Not a startup. Infrastructure for the ambitious African student.</p>
+      <p><strong style="color: var(--white);">Key move:</strong> "Results Season" campaign. As exams approach, HK AI doubles down on content showing exactly how the top students prepare. Real testimonials. Real outcomes. Not promises — proof. The identity claim of "top 1%" must now be backed by the stories of students who actually made it there.</p>
+      <p><strong style="color: var(--white);">School play:</strong> Formalize at least 2 school partnerships and announce publicly on LinkedIn and Twitter/X. Public announcements create social proof that makes the next 8 schools much easier to close. Decision makers watch what other decision makers do.</p>
+      <div class="tag-list">
+        <span class="tag green">Testimonial campaign</span>
+        <span class="tag green">LinkedIn school announcement</span>
+        <span class="tag green">Results Season content</span>
+        <span class="tag green">Press / media outreach</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 05: CONTENT PILLARS -->
+<section>
+  <div class="section-num">05 — Content Pillars</div>
+  <h2>Five pillars.<br><span>The team decides<br>the execution.</span></h2>
+
+  <div class="callout">
+    <strong>Note to the Team:</strong> What follows are content directions — not scripts. Each pillar defines the purpose, the feeling it must create, and the channel it lives on. The actual ideas, formats, hooks, and execution belong to the team. These are starting points, not ceilings. If you have a better idea that serves the same pillar, use it.
+  </div>
+
+  <div class="callout" style="margin-top: -24px;">
+    <strong>Voice Rule:</strong> HK AI speaks like a brilliant older sibling who already figured it out — not a corporation. Short sentences. Real talk. Never preachy. Never trying too hard. Every post should feel like something a real ambitious young person would save and send to their group chat.
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-icon">🔥</div>
+    <div>
+      <h3>Pillar 1 — Identity Content</h3>
+      <div class="pillar-channel">TikTok · Instagram Reels · Twitter/X</div>
+      <p><strong style="color: var(--white);">Purpose:</strong> Make people feel something about who they are. This is the brand's most important content. It does not sell the product. It sells the identity of the person who uses the product.</p>
+      <p><strong style="color: var(--white);">The feeling it must create:</strong> "This is me. I am one of the serious ones. I belong here."</p>
+      <p><strong style="color: var(--white);">Possible directions:</strong> Real people talking about their ambition and where they are going. Stories of young Africans who refused to be behind. Moments that capture the hunger — studying with generator noise, learning a skill at 1am, choosing growth over comfort. The team should find angles that feel real, not produced.</p>
+    </div>
+    <div class="pillar-freq">Hero Content</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-icon">⚡</div>
+    <div>
+      <h3>Pillar 2 — Skill & Value Drops</h3>
+      <div class="pillar-channel">TikTok · Instagram · WhatsApp</div>
+      <p><strong style="color: var(--white);">Purpose:</strong> Show HK AI working in real life across different use cases — not just academics. Digital skills. Career prep. Self-development. The product in action without feeling like an ad.</p>
+      <p><strong style="color: var(--white);">The feeling it must create:</strong> "I didn't know HK AI could do that. I need to try this."</p>
+      <p><strong style="color: var(--white);">Possible directions:</strong> How to use HK AI to learn UI/UX basics. How to prep for a remote job interview with HK AI. How to summarize a course in minutes. How to build a skill roadmap. Team should think beyond school — the audience is everyone who wants to be better at something.</p>
+    </div>
+    <div class="pillar-freq">High Frequency</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-icon">🧠</div>
+    <div>
+      <h3>Pillar 3 — African Ambition Takes</h3>
+      <div class="pillar-channel">Twitter/X · LinkedIn</div>
+      <p><strong style="color: var(--white);">Purpose:</strong> Build thought leadership and narrative authority around HK AI's worldview. Sharp, opinionated, honest perspectives on what it means to be ambitious and young in Africa right now.</p>
+      <p><strong style="color: var(--white);">The feeling it must create:</strong> "This brand actually understands us. They see what we see."</p>
+      <p><strong style="color: var(--white);">Possible directions:</strong> Why Africa's ambition problem is a tools problem. What the top 1% of African young people are actually doing differently. Why the gap between African talent and African opportunity is closing. The team should bring takes that are specific, not generic motivational content.</p>
+    </div>
+    <div class="pillar-freq">Thought Leadership</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-icon">🏆</div>
+    <div>
+      <h3>Pillar 4 — Community & Participation</h3>
+      <div class="pillar-channel">WhatsApp · Instagram · TikTok</div>
+      <p><strong style="color: var(--white);">Purpose:</strong> Get the audience actively participating, not just watching. User-generated content, challenges, features. Let the users be the campaign. This is how you turn 1,000 users into 1,000 marketers.</p>
+      <p><strong style="color: var(--white);">The feeling it must create:</strong> "I want to be part of this. I want to be seen here."</p>
+      <p><strong style="color: var(--white);">Possible directions:</strong> Weekly challenges using HK AI across different skill areas. Featuring real users and their wins. "Show us how you use HK AI" prompts. The team should design participation mechanics that feel rewarding, not transactional.</p>
+    </div>
+    <div class="pillar-freq">Community Engine</div>
+  </div>
+
+  <div class="pillar">
+    <div class="pillar-icon">📊</div>
+    <div>
+      <h3>Pillar 5 — Proof & Credibility</h3>
+      <div class="pillar-channel">LinkedIn · Twitter/X</div>
+      <p><strong style="color: var(--white);">Purpose:</strong> Back up the identity claim with real evidence. Growth numbers, user outcomes, school partnerships, platform milestones. This content is for decision makers, partners, and investors — not primary users.</p>
+      <p><strong style="color: var(--white);">The feeling it must create:</strong> "This is real. This is growing. I should pay attention."</p>
+      <p><strong style="color: var(--white);">Possible directions:</strong> Milestone posts. Partnership announcements. User outcome stories. Platform growth data. Team should keep this content sharp and specific — one clear number or fact per post, not a wall of statistics.</p>
+    </div>
+    <div class="pillar-freq">Credibility Layer</div>
+  </div>
+</section>
+
+<!-- SECTION 06: SAMPLE COPY -->
+<section>
+  <div class="section-num">06 — Copy Direction</div>
+  <h2>Starting points.<br><span>Not final scripts.</span></h2>
+
+  <div class="callout">
+    <strong>To the Team:</strong> The copy below shows the voice, the tension, and the angle each piece should hit. These are references — not finished work. Use them to understand the standard, then write something better. The best copy will come from the team understanding the audience deeply enough to find angles we haven't thought of yet.
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-platform">Identity Content — Direction</div>
+    <div class="copy-text">
+      "Your mate is in the same city as you.<br>
+      Same opportunities. Same NEPA. Same data prices.<br>
+      But they are moving differently.<br><br>
+      It's not luck.<br>
+      It's not connection.<br>
+      It's a decision they made that you haven't made yet.<br><br>
+      HK AI. For the ones who mean it."
+    </div>
+    <div class="copy-note">Direction: Lead with the gap the audience already feels. Don't mention the product until the last line. The tension is the content.</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-platform">Skill Drop — Direction</div>
+    <div class="copy-text">
+      "You don't need a 6-month course to learn digital marketing.<br><br>
+      You need the right questions and something that can answer them properly.<br><br>
+      Here's how I used HK AI to go from zero to understanding Facebook ads in one week —<br>
+      [show the actual process]<br><br>
+      The top 1% don't have more time than you.<br>
+      They just stopped waiting for the perfect moment."
+    </div>
+    <div class="copy-note">Direction: Always show the product working. Don't just talk about what HK AI does — demonstrate it in the content itself. The demo IS the ad.</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-platform">African Ambition Take — Direction</div>
+    <div class="copy-text">
+      "The problem is not that African youth lack ambition.<br><br>
+      Walk into any university in the South-East.<br>
+      Everybody wants to make it.<br><br>
+      The problem is infrastructure.<br>
+      The gap between wanting and knowing how.<br><br>
+      That gap is what we are building inside."
+    </div>
+    <div class="copy-note">Direction: Takes should be specific to the African context, not generic inspiration. The team should find angles that only someone who lives this reality would think to say.</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-platform">Community / Challenge — Direction</div>
+    <div class="copy-text">
+      "This week's challenge:<br><br>
+      Use HK AI to build a beginner's roadmap for any skill you're learning right now.<br>
+      Screenshot it. Share it.<br><br>
+      Best roadmap gets featured + [reward].<br><br>
+      Show us you're serious."
+    </div>
+    <div class="copy-note">Direction: Challenges should work for any use case — not just school. Digital skills, career prep, personal development. Rotate the topic weekly so every audience sees themselves in it.</div>
+  </div>
+
+  <div class="copy-block">
+    <div class="copy-platform">Proof / Credibility — Direction</div>
+    <div class="copy-text">
+      "300 users.<br>
+      Zero ad spend.<br>
+      Built in Abakaliki.<br><br>
+      The ambitious ones found us anyway.<br><br>
+      HK AI."
+    </div>
+    <div class="copy-note">Direction: Keep proof content minimal and punchy. One fact. One line of context. One brand statement. No walls of text. The less you say, the more people believe it.</div>
+  </div>
+</section>
+
+<!-- SECTION 07: KPIs -->
+<section>
+  <div class="section-num">07 — Success Metrics</div>
+  <h2>What winning<br><span>looks like.</span></h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Metric</th>
+        <th>Current</th>
+        <th>Phase 1</th>
+        <th>Phase 2</th>
+        <th>By June</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Total Users</td>
+        <td style="color: rgba(245,242,235,0.4);">~300</td>
+        <td>400</td>
+        <td>700</td>
+        <td class="target">1,000+</td>
+      </tr>
+      <tr>
+        <td>School Partners</td>
+        <td style="color: rgba(245,242,235,0.4);">1 (StudentDash)</td>
+        <td>3 in pilot</td>
+        <td>5 active</td>
+        <td class="target">8+ formal</td>
+      </tr>
+      <tr>
+        <td>TikTok / IG Impressions</td>
+        <td style="color: rgba(245,242,235,0.4);">Baseline</td>
+        <td>50K</td>
+        <td>150K</td>
+        <td class="target">300K</td>
+      </tr>
+      <tr>
+        <td>WhatsApp Broadcasts</td>
+        <td style="color: rgba(245,242,235,0.4);">Existing list</td>
+        <td>500 contacts</td>
+        <td>1,200</td>
+        <td class="target">2,500</td>
+      </tr>
+      <tr>
+        <td>Weekly Active Users</td>
+        <td style="color: rgba(245,242,235,0.4);">Unknown</td>
+        <td>Track baseline</td>
+        <td>40% of users</td>
+        <td class="target">50%+ retention</td>
+      </tr>
+      <tr>
+        <td>LinkedIn Followers</td>
+        <td style="color: rgba(245,242,235,0.4);">Baseline</td>
+        <td>+200</td>
+        <td>+500</td>
+        <td class="target">1,000+ quality</td>
+      </tr>
+      <tr>
+        <td>UGC (student posts)</td>
+        <td style="color: rgba(245,242,235,0.4);">0</td>
+        <td>20 pieces</td>
+        <td>80 pieces</td>
+        <td class="target">200+ pieces</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- SECTION 08: THE BIG IDEA -->
+<section>
+  <div class="section-num">08 — The Long Game</div>
+  <h2>The real goal is<br><span>not 1,000 users.</span></h2>
+
+  <p style="color: rgba(245,242,235,0.6); max-width: 680px; line-height: 1.9; margin-bottom: 32px;">
+    1,000 users is the KPI. But the real goal of this campaign is to make "HK AI" mean something — the way "Indomie" means something. The way "Milo" means something. When a student in Ebonyi State says "I'm on HK AI," the people around them should immediately know what kind of student they are. Ambitious. Serious. Going to the top 1%. That social signal is the moat. It is free. It compounds. And it is what no competitor can copy.
+  </p>
+
+  <div class="insight">
+    <div class="insight-label">The North Star</div>
+    <p>"When an ambitious young African thinks about becoming the top 1%, HK AI is the first place that comes to mind. Not because we advertised the most — but because we understood them the most."</p>
+  </div>
+
+  <div class="grid-3">
+    <div class="card">
+      <div class="card-tag">Now</div>
+      <h3>Plant the Flag</h3>
+      <p>HK AI = where the ambitious ones go. This campaign declares that identity. 1,000 users is proof the flag is planted.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Year 2</div>
+      <h3>Own the Infrastructure</h3>
+      <p>Schools across South-East Nigeria integrate HK AI. The API layer activates. The ambitious student's school is now also on HK AI.</p>
+    </div>
+    <div class="card">
+      <div class="card-tag">Year 3</div>
+      <h3>Own the Category</h3>
+      <p>Like Indomie did with noodles — "HK AI" becomes what you say when you mean serious AI-powered learning in Nigeria. Not a brand. A category.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>HK AI — CAMPAIGN BRIEF 2026</span>
+  <span>CONFIDENTIAL — HARPER KOLLINS TECHNOLOGIES LIMITED</span>
+  <span>HKAI.SITE</span>
+</footer>
+
+</body>
+</html>
